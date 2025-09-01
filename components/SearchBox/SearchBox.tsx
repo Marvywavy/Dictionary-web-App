@@ -4,18 +4,17 @@ import { error } from 'console';
 import React, { useContext, useState } from 'react'
 
 const SearchBox: React.FC = () => {
-  // ✅ useContext gets the searchWord function from DictionaryContext
   const context = useContext(DictionaryContext);
   if (!context){
     throw new Error ("SearchBar must be used inside dictionary context")
   }
 
-  const { searchWord, loading } = context; //got the 2 from context
+  const { searchWord, loading } = context; 
 
-  const [query, setQuery] = useState<string>(""); // local input state
+  const [query, setQuery] = useState<string>(""); 
   const handleSearch = () => {
     if (query.trim() !== "" && !loading) {
-      searchWord(query); //call context function
+      searchWord(query); 
     }
   };
 

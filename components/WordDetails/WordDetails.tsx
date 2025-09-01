@@ -17,11 +17,10 @@ const WordDetails: React.FC = () => {
   if (!result || result.title === "No Definitions Found") return <p className="ml-11 mt-11">No word searched yet</p>;
   if (result.message) return <p className="ml-11 mt-11">Error: {result.message}</p>;
 
-  // The API returns an array, so we take the first entry
+  
   const wordData = result[0];
   const { meanings, phonetics } = wordData;
 
-  // Get the first phonetic with audio
   const audioPhonetic = phonetics.find((p: any) => p.audio);
   const phoneticText = phonetics.find((p: any) => p.text)?.text || '';
 
